@@ -1,0 +1,33 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.section--ivory { background-color: var(--color-ivory); }
+.section--beige { background-color: var(--color-beige); }
+.section--white { background-color: var(--color-white); }
+
+.section--dark {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.section--dark :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Keeps the footer from jumping upward while a page fades out */
+main {
+  min-height: 100vh;
+}

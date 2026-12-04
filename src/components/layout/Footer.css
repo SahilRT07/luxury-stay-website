@@ -1,0 +1,129 @@
+.footer {
+  padding-top: var(--space-20);
+  background-color: var(--color-charcoal);
+  color: var(--text-on-dark);
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.footer__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding-bottom: var(--space-16);
+  border-bottom: 1px solid rgba(250, 246, 238, 0.14);
+}
+
+.footer__cta-title {
+  max-width: 30rem;
+  font-size: var(--text-2xl);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12) var(--space-8);
+  padding-block: var(--space-16);
+}
+
+.footer__brand {
+  grid-column: 1 / -1;
+}
+
+.footer__about {
+  max-width: 24rem;
+  margin-top: var(--space-5);
+  color: var(--text-on-dark-muted);
+}
+
+.footer__heading {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.footer__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.footer__link {
+  color: var(--text-on-dark-muted);
+  transition: color var(--duration-fast) var(--ease-luxury);
+}
+
+.footer__link:hover {
+  color: var(--color-gold-light);
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer__address {
+  display: grid;
+  gap: var(--space-4);
+  font-style: normal;
+}
+
+.footer__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-on-dark-muted);
+}
+
+.footer__item svg {
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+  color: var(--color-gold);
+}
+
+.footer__hours {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-on-dark-muted);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  border-top: 1px solid rgba(250, 246, 238, 0.14);
+  font-size: var(--text-sm);
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 800px) {
+  .footer__cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+}
+
+@media (min-width: 960px) {
+  .footer__grid {
+    grid-template-columns: 1.6fr 1fr 1.3fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+}
