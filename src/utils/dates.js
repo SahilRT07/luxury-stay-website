@@ -26,3 +26,15 @@ export function getNights(checkIn, checkOut) {
   );
   return Math.max(diff, 0);
 }
+
+// Friendly date for display, e.g. "Fri, 12 Dec 2026".
+export function formatDisplayDate(iso, locale = 'en-GB') {
+  if (!iso) return '';
+  const { year, month, day } = parseISODate(iso);
+  return new Date(year, month - 1, day).toLocaleDateString(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}

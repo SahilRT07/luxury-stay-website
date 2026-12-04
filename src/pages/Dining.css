@@ -1,0 +1,64 @@
+.dining-intro {
+  display: grid;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.dining-intro__title {
+  margin-top: var(--space-4);
+  font-size: var(--text-3xl);
+}
+
+.dining-intro__text {
+  max-width: 34rem;
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+.dining-intro__media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.dining-intro__image {
+  aspect-ratio: 3 / 4;
+}
+
+.dining-intro__image--offset {
+  margin-top: var(--space-12);
+}
+
+.dining-note {
+  max-width: 36rem;
+  margin: var(--space-4) auto 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.experiences {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.experiences > li {
+  display: flex;
+}
+
+.experiences > li > .image-card {
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .dining-intro {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-20);
+  }
+
+  .experiences {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

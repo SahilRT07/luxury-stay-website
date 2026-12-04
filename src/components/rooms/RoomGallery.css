@@ -1,0 +1,79 @@
+.room-gallery__stage {
+  aspect-ratio: 4 / 3;
+}
+
+.room-gallery__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background-color: rgba(250, 246, 238, 0.92);
+  border: 0;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color var(--duration-fast) var(--ease-luxury);
+}
+
+.room-gallery__nav:hover {
+  background-color: var(--color-gold);
+}
+
+.room-gallery__nav--prev {
+  left: var(--space-4);
+}
+
+.room-gallery__nav--next {
+  right: var(--space-4);
+}
+
+.room-gallery__counter {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 2;
+  padding: 0.35rem 0.8rem;
+  background-color: rgba(31, 29, 26, 0.75);
+  color: var(--color-ivory);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+.room-gallery__thumbs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.room-gallery__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.65;
+  transition:
+    opacity var(--duration-fast) var(--ease-luxury),
+    border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.room-gallery__thumb:hover {
+  opacity: 1;
+}
+
+.room-gallery__thumb.is-active {
+  border-color: var(--color-gold);
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .room-gallery__stage {
+    aspect-ratio: 16 / 10;
+  }
+}

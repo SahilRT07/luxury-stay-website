@@ -9,7 +9,7 @@ export const siteConfig = {
 
   contact: {
     phone: '+1 (555) 010-0123',
-    email: 'reservations@luxurystay.example',
+    email: 'unofficialsahil276@gmail.com',
     address: {
       line1: '1 Heritage Lane',
       line2: 'Lakeside Hills',

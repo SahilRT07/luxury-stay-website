@@ -1,0 +1,103 @@
+.menu-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-8);
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.menu-tabs__tab {
+  margin-bottom: -1px;
+  padding: 0.9rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-luxury),
+    border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.menu-tabs__tab:hover {
+  color: var(--text-primary);
+}
+
+.menu-tabs__tab[aria-selected='true'] {
+  color: var(--text-primary);
+  border-bottom-color: var(--color-gold);
+}
+
+.menu-tabs__note {
+  margin-bottom: var(--space-8);
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.menu-list {
+  display: grid;
+  gap: var(--space-8) var(--space-16);
+}
+
+.menu-item__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.menu-item__name {
+  font-size: var(--text-lg);
+}
+
+.menu-item__rule {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--color-gold-deep);
+  opacity: 0.5;
+}
+
+.menu-item__price {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--accent-text);
+}
+
+.menu-item__desc {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.menu-item__tags {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: var(--space-2);
+}
+
+.menu-item__tags li > span:first-child {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-gold-deep);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+}
+
+.menu-tabs__legend {
+  margin-top: var(--space-10);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .menu-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

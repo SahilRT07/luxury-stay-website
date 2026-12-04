@@ -1,0 +1,25 @@
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hours-table th,
+.hours-table td {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.hours-table th {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.hours-table td {
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

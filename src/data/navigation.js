@@ -29,4 +29,10 @@ export const mainNav = [
 export const primaryCta = { label: 'Book Your Stay', to: ROUTES.booking };
 
 // Routes where the navbar sits transparently over a full-bleed hero image.
-export const transparentNavRoutes = [ROUTES.home];
+export const transparentNavRoutes = [
+  ROUTES.home,
+  ROUTES.rooms,
+  ROUTES.booking,
+  ROUTES.dining,
+  ROUTES.amenities,
+];

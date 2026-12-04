@@ -27,3 +27,5 @@ export const offers = [
     image: images.offers.longStay,
   },
 ];
+
+export const getOfferBySlug = (slug) => offers.find((offer) => offer.slug === slug);

@@ -1,0 +1,55 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.field__control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 1rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  color-scheme: light;
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.field__control:hover {
+  border-color: var(--color-gold);
+}
+
+.field__control:focus {
+  border-color: var(--color-gold-deep);
+}
+
+textarea.field__control {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.field--invalid .field__control {
+  border-color: var(--error);
+}
+
+.field__hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.field__error {
+  font-size: var(--text-sm);
+  color: var(--error);
+}

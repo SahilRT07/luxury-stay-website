@@ -1,0 +1,127 @@
+.room-detail {
+  padding-top: calc(var(--header-height) + var(--space-8));
+  padding-bottom: var(--section-space);
+  background-color: var(--color-ivory);
+}
+
+.room-detail__header {
+  margin-bottom: var(--space-8);
+}
+
+.room-detail__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-3xl);
+}
+
+.room-detail__tagline {
+  max-width: 40rem;
+  margin-top: var(--space-3);
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+.room-detail__layout {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: var(--space-12);
+}
+
+.room-detail__main {
+  min-width: 0;
+}
+
+.room-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+}
+
+.room-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.room-facts svg {
+  flex-shrink: 0;
+  color: var(--accent-text);
+}
+
+.room-detail__section-title {
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-2xl);
+}
+
+.room-detail__text p {
+  max-width: 42rem;
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+.room-detail__text p:first-child {
+  margin-top: 0;
+}
+
+.room-info {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.room-info li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.room-info li span:first-child {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* Stretches full height so the sidebar inside can stick while scrolling */
+.room-detail__aside {
+  align-self: stretch;
+}
+
+.related-rooms {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.related-rooms__item {
+  display: flex;
+}
+
+.related-rooms__item > .room-card {
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .room-facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .related-rooms {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .room-detail__layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: var(--space-16);
+  }
+
+  .related-rooms {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

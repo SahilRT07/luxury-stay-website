@@ -1,0 +1,10 @@
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.cta-band .section-heading {
+  margin-bottom: var(--space-8);
+}
