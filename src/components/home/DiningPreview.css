@@ -1,0 +1,46 @@
+.dining {
+  display: grid;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.dining__media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.dining__image {
+  aspect-ratio: 3 / 4;
+}
+
+.dining__image--offset {
+  margin-top: var(--space-12);
+}
+
+.dining__list {
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid rgba(250, 246, 238, 0.14);
+}
+
+.dining__item {
+  padding-block: var(--space-4);
+  border-top: 1px solid rgba(250, 246, 238, 0.14);
+}
+
+.dining__item-name {
+  font-size: var(--text-xl);
+}
+
+.dining__item-detail {
+  font-size: var(--text-sm);
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 960px) {
+  .dining {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-20);
+  }
+}

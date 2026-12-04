@@ -1,0 +1,105 @@
+.contact-location {
+  display: grid;
+  gap: var(--space-12);
+  align-items: stretch;
+}
+
+.contact-list {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.contact-item__icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--accent-text);
+}
+
+.contact-item__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.contact-item__value {
+  margin-top: var(--space-1);
+}
+
+.contact-item__value a {
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--ease-luxury);
+}
+
+.contact-item__value a:hover {
+  border-bottom-color: var(--color-gold-deep);
+}
+
+.contact-location__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.map-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 22rem;
+  padding: var(--space-6);
+  background-color: var(--color-ivory);
+  /* Faint map-style grid: pattern only, not decoration for its own sake */
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.map-placeholder__card {
+  max-width: 18rem;
+  padding: var(--space-6);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.map-placeholder__pin {
+  margin-inline: auto;
+  color: var(--accent-text);
+}
+
+.map-placeholder__title {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.map-placeholder__label {
+  margin-top: var(--space-1);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.map-placeholder__note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+@media (min-width: 960px) {
+  .contact-location {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-20);
+  }
+}

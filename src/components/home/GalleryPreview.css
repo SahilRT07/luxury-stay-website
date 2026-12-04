@@ -1,0 +1,67 @@
+.gallery-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 11rem;
+  grid-auto-flow: dense;
+  gap: var(--space-3);
+}
+
+.gallery-tile--tall {
+  grid-row: span 2;
+}
+
+.gallery-tile--wide {
+  grid-column: span 2;
+}
+
+.gallery-tile__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  /* Functional scrim so the caption stays readable on any photo */
+  background: linear-gradient(to top, rgba(31, 29, 26, 0.75), transparent);
+  color: var(--color-ivory);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--duration-base) var(--ease-luxury),
+    transform var(--duration-base) var(--ease-luxury);
+}
+
+.gallery-tile:hover .gallery-tile__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Touch screens have no hover, so captions stay visible */
+@media (hover: none) {
+  .gallery-tile__caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gallery-preview__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .gallery-preview__grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 14rem;
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1100px) {
+  .gallery-preview__grid {
+    grid-auto-rows: 17rem;
+  }
+}

@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, MessageCircle, Phone } from 'lucide-react';
-import Section from '../components/ui/Section';
-import SectionHeading from '../components/ui/SectionHeading';
-import Button from '../components/ui/Button';
-import Reveal from '../components/ui/Reveal';
-import { ROUTES, getRoomPath } from '../data/navigation';
-import { siteConfig } from '../data/siteConfig';
-import './DesignSystem.css';
 
+import Section from '../components/ui/Section.jsx';
+import SectionHeading from '../components/ui/SectionHeading.jsx';
+import Button from '../components/ui/Button.jsx';
+import Reveal from '../components/ui/Reveal.jsx';
+
+import { ROUTES, getRoomPath } from '../data/navigation.js';
+import { siteConfig } from '../data/siteConfig.js';
+
+import './DesignSystem.css';
 const colorTokens = [
   { name: 'Warm Ivory', token: '--color-ivory' },
   { name: 'Soft Beige', token: '--color-beige' },

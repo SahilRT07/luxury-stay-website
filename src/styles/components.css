@@ -196,3 +196,28 @@
   gap: var(--space-4);
   margin-top: var(--space-8);
 }
+
+/* =========================================================
+   Media frame: a box that a SmartImage fills completely
+   ========================================================= */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-beige);
+}
+
+.media-frame > .smart-image {
+  position: absolute;
+  inset: 0;
+}
+
+/* Slow, luxurious image zoom when the parent is hovered */
+.zoom-on-hover .smart-image__img {
+  transition:
+    opacity var(--duration-slow) var(--ease-luxury),
+    transform 1.2s var(--ease-luxury);
+}
+
+.zoom-on-hover:hover .smart-image__img {
+  transform: scale(1.06);
+}

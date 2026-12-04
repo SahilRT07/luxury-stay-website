@@ -1,17 +1,20 @@
+
 import { Route, Routes } from 'react-router-dom';
-import Layout from './components/layout/Layout';
-import { ROUTES } from './data/navigation';
-import Home from './pages/Home';
-import Rooms from './pages/Rooms';
-import RoomDetails from './pages/RoomDetails';
-import Dining from './pages/Dining';
-import Amenities from './pages/Amenities';
-import Gallery from './pages/Gallery';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import BookingInquiry from './pages/BookingInquiry';
-import DesignSystem from './pages/DesignSystem';
-import NotFound from './pages/NotFound';
+
+import Layout from './components/layout/Layout.jsx';
+import { ROUTES } from './data/navigation.js';
+
+import Home from './pages/Home.jsx';
+import Rooms from './pages/Rooms.jsx';
+import RoomDetails from './pages/RoomDetails.jsx';
+import Dining from './pages/Dining.jsx';
+import Amenities from './pages/Amenities.jsx';
+import Gallery from './pages/Gallery.jsx';
+import About from './pages/About.jsx';
+import Contact from './pages/Contact.jsx';
+import BookingInquiry from './pages/BookingInquiry.jsx';
+import DesignSystem from './pages/DesignSystem.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
   return (
