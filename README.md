@@ -19,7 +19,7 @@ Editorial design. Fully responsive. Motion used with restraint.
 
 <br />
 
-[**Live demo**](https://YOUR-DEPLOYED-URL.vercel.app) &nbsp;·&nbsp; [Features](#feature-walkthrough) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Adapt it for a client](#adapting-it-for-a-client)
+[**Live demo**](https://luxury-stay-website.vercel.app/) &nbsp;·&nbsp; [Features](#feature-walkthrough) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Adapt it for a client](#adapting-it-for-a-client)
 
 </div>
 
