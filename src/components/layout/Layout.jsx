@@ -3,11 +3,14 @@ import { AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import PageTransition from './PageTransition';
+import ScrollProgress from './ScrollProgress';
+import BackToTop from './BackToTop';
+import MobileBookBar from './MobileBookBar';
 
 const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
 /**
- * App shell: skip link, navbar, animated page area, footer.
+ * App shell: skip link, navbar, animated page area, footer and floating helpers.
  * useOutlet() keeps the outgoing page rendered while it fades out.
  */
 export default function Layout() {
@@ -16,6 +19,8 @@ export default function Layout() {
 
   return (
     <>
+      <ScrollProgress />
+
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -29,6 +34,9 @@ export default function Layout() {
       </main>
 
       <Footer />
+
+      <BackToTop />
+      <MobileBookBar />
     </>
   );
 }

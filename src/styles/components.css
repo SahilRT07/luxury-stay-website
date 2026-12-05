@@ -218,6 +218,8 @@
     transform 1.2s var(--ease-luxury);
 }
 
-.zoom-on-hover:hover .smart-image__img {
-  transform: scale(1.06);
+@media (hover: hover) {
+  .zoom-on-hover:hover .smart-image__img {
+    transform: scale(1.06);
+  }
 }

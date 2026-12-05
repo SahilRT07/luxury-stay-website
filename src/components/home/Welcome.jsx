@@ -1,3 +1,4 @@
+import AnimatedNumber from '../ui/AnimatedNumber';
 import { ArrowRight } from 'lucide-react';
 import Section from '../ui/Section';
 import Reveal from '../ui/Reveal';
@@ -23,7 +24,9 @@ export default function Welcome() {
             {stats.map(({ value, label }) => (
               <div className="welcome__stat" key={label}>
                 <dt className="welcome__stat-label">{label}</dt>
-                <dd className="welcome__stat-value">{value}</dd>
+               <dd className="welcome__stat-value">
+  <AnimatedNumber value={value} />
+</dd>
               </div>
             ))}
           </dl>

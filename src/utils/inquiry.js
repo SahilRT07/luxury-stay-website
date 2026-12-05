@@ -1,4 +1,5 @@
 import { bookingLimits, contactMethods } from '../data/booking';
+import { contactTopics } from '../data/contact';
 import { getOfferBySlug } from '../data/offers';
 import { getRoomBySlug } from '../data/rooms';
 import { siteConfig } from '../data/siteConfig';
@@ -12,7 +13,9 @@ const toInt = (value, fallback, min, max) => {
   return Math.min(max, Math.max(min, parsed));
 };
 
-/** Builds the form's starting values from URL query parameters, ignoring anything invalid. */
+const defaultSubject = () => `Booking inquiry: ${siteConfig.name}`;
+
+/** Builds the booking form's starting values from URL query parameters, ignoring anything invalid. */
 export function getInitialValues(params) {
   const today = toISODate(new Date());
   const rawCheckIn = params.get('checkIn') ?? '';
@@ -39,7 +42,7 @@ export function getInitialValues(params) {
   };
 }
 
-/** Plain-text version of the inquiry, used for email, WhatsApp and copy. */
+/** Plain-text version of a booking inquiry, used for email, WhatsApp and copy. */
 export function buildInquiryMessage(values, { room, offer, nights }) {
   const contactLabel =
     contactMethods.find((method) => method.value === values.contactMethod)?.label ?? 'Email';
@@ -66,18 +69,36 @@ export function buildInquiryMessage(values, { room, offer, nights }) {
   return lines.join('\n');
 }
 
-export function buildMailtoLink(message) {
-  const subject = `Booking inquiry: ${siteConfig.name}`;
+/** Plain-text version of a contact message. */
+export function buildContactMessage(values) {
+  const topic = contactTopics.find((item) => item.value === values.topic)?.label ?? 'General question';
+  const lines = [
+    `Message for ${siteConfig.name}`,
+    '',
+    `Name: ${values.name.trim()}`,
+    `Email: ${values.email.trim()}`,
+  ];
+  if (values.phone.trim()) lines.push(`Phone: ${values.phone.trim()}`);
+  lines.push(`Topic: ${topic}`, '', values.message.trim());
+  return lines.join('\n');
+}
+
+export function getContactSubject(values) {
+  const topic = contactTopics.find((item) => item.value === values.topic)?.label ?? 'General question';
+  return `${topic}: ${siteConfig.name}`;
+}
+
+export function buildMailtoLink(message, subject = defaultSubject()) {
   return `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
 
-// Opens Gmail's web compose window with the inquiry filled in. No email app needed.
-export function buildGmailLink(message) {
+// Opens Gmail's web compose window with the message filled in. No email app needed.
+export function buildGmailLink(message, subject = defaultSubject()) {
   const params = new URLSearchParams({
     view: 'cm',
     fs: '1',
     to: siteConfig.contact.email,
-    su: `Booking inquiry: ${siteConfig.name}`,
+    su: subject,
     body: message,
   });
   return `https://mail.google.com/mail/?${params.toString()}`;

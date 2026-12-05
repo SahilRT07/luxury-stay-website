@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import SmartImage from '../ui/SmartImage';
 import Button from '../ui/Button';
@@ -21,16 +22,29 @@ const itemVariants = {
 export default function Hero({ children }) {
   const { eyebrow, title, titleAccent, description, primaryCta, secondaryCta, image } = hero;
 
+  const sectionRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // The photo drifts slower than the page; the headline fades as you scroll away.
+  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', reduceMotion ? '0%' : '15%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, reduceMotion ? 1 : 0]);
+
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section ref={sectionRef} className="hero" aria-labelledby="hero-title">
       <div className="hero__media">
-        <motion.div
-          className="hero__zoom"
-          initial={{ scale: 1.12 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.6, ease }}
-        >
-          <SmartImage id={image.id} alt={image.alt} sizes="100vw" priority />
+        <motion.div className="hero__parallax" style={{ y: imageY }}>
+          <motion.div
+            className="hero__zoom"
+            initial={{ scale: 1.12 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 2.6, ease }}
+          >
+            <SmartImage id={image.id} alt={image.alt} sizes="100vw" priority />
+          </motion.div>
         </motion.div>
         <div className="hero__overlay" />
       </div>
@@ -38,6 +52,7 @@ export default function Hero({ children }) {
       <div className="container hero__inner">
         <motion.div
           className="hero__content"
+          style={{ opacity: contentOpacity }}
           variants={contentVariants}
           initial="hidden"
           animate="visible"
@@ -74,4 +89,4 @@ export default function Hero({ children }) {
       </div>
     </section>
   );
-}
+} 

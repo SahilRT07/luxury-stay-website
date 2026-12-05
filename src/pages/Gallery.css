@@ -1,0 +1,70 @@
+.gallery-count {
+  margin-block: var(--space-4) var(--space-8);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.gallery-masonry {
+  column-count: 1;
+  column-gap: var(--space-4);
+}
+
+.masonry-item {
+  margin-bottom: var(--space-4);
+  break-inside: avoid;
+}
+
+.masonry-tile {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.masonry-tile__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--space-8) var(--space-4) var(--space-4);
+  /* Functional scrim so the caption stays readable on any photo */
+  background: linear-gradient(to top, rgba(31, 29, 26, 0.78), transparent);
+  color: var(--color-ivory);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--duration-base) var(--ease-luxury),
+    transform var(--duration-base) var(--ease-luxury);
+}
+
+.masonry-tile:hover .masonry-tile__caption,
+.masonry-tile:focus-visible .masonry-tile__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Touch screens have no hover, so captions stay visible */
+@media (hover: none) {
+  .masonry-tile__caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .gallery-masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  .gallery-masonry {
+    column-count: 3;
+  }
+}

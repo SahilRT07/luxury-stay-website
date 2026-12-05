@@ -21,7 +21,7 @@ export default function FeatureRow({
 }) {
   return (
     <article className={cx('feature-row', reverse && 'feature-row--reverse')}>
-      <Reveal className="feature-row__media media-frame">
+      <Reveal variant="mask" className="feature-row__media media-frame">
         <SmartImage
           id={image.id}
           alt={image.alt}

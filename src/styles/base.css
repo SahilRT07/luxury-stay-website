@@ -132,3 +132,38 @@ main:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   Phase 7: responsive and interaction polish
+   ========================================================= */
+html {
+  /* Anchor links and the skip link no longer hide under the fixed navbar */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  -webkit-tap-highlight-color: rgba(201, 169, 110, 0.25);
+}
+
+body {
+  /* Stops stray wide content from causing sideways scrolling (clip keeps sticky working) */
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Long emails and words wrap instead of overflowing small screens */
+:where(p, li, dd, a) {
+  overflow-wrap: break-word;
+}
+
+/* Removes the double-tap zoom delay on touch screens */
+a,
+button,
+summary,
+label,
+select,
+input {
+  touch-action: manipulation;
+}

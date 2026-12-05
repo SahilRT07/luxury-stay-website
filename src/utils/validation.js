@@ -1,3 +1,4 @@
+import { contactLimits } from '../data/contact';
 import { bookingLimits } from '../data/booking';
 import { getNights, toISODate } from './dates';
 
@@ -45,6 +46,34 @@ export function validateInquiry(values, room) {
 
   if (values.message.length > bookingLimits.maxMessageLength) {
     errors.message = `Please keep your message under ${bookingLimits.maxMessageLength} characters.`;
+  }
+
+  return errors;
+}
+
+/** Contact form validation. Phone is optional but must be valid if given. */
+export function validateContact(values) {
+  const errors = {};
+
+  const name = values.name.trim();
+  if (!name) errors.name = 'Please enter your name.';
+  else if (name.length < 2) errors.name = 'Your name looks too short.';
+
+  const email = values.email.trim();
+  if (!email) errors.email = 'Please enter your email address.';
+  else if (!EMAIL_PATTERN.test(email)) errors.email = 'Please enter a valid email address.';
+
+  const phone = values.phone.trim();
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (phone && (!PHONE_PATTERN.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15)) {
+    errors.phone = 'Please enter a valid phone number (7 to 15 digits), or leave it blank.';
+  }
+
+  const message = values.message.trim();
+  if (!message) errors.message = 'Please write a short message.';
+  else if (message.length < 10) errors.message = 'Please add a little more detail (at least 10 characters).';
+  else if (message.length > contactLimits.maxMessageLength) {
+    errors.message = `Please keep your message under ${contactLimits.maxMessageLength} characters.`;
   }
 
   return errors;

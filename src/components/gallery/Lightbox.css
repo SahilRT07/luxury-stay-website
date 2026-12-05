@@ -1,0 +1,139 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(20, 18, 16, 0.96);
+  color: var(--color-ivory);
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.lightbox__top {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--gutter);
+}
+
+.lightbox__counter {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.lightbox__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.lightbox__stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding-inline: var(--space-4);
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 72rem;
+}
+
+.lightbox__image {
+  position: relative;
+  width: 100%;
+  height: min(66vh, 46rem);
+}
+
+.lightbox__image .smart-image {
+  background-color: transparent;
+}
+
+.lightbox__image .smart-image__img {
+  object-fit: contain;
+}
+
+.lightbox__caption {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background-color: rgba(250, 246, 238, 0.12);
+  border: 1px solid rgba(250, 246, 238, 0.35);
+  color: var(--color-ivory);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury);
+}
+
+.lightbox__nav:hover {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+.lightbox__nav--prev {
+  left: var(--space-3);
+}
+
+.lightbox__nav--next {
+  right: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .lightbox__nav--prev {
+    left: var(--space-8);
+  }
+
+  .lightbox__nav--next {
+    right: var(--space-8);
+  }
+}
+
+/* Fits photos on phones with dynamic toolbars and in landscape */
+.lightbox__image {
+  height: min(66dvh, 46rem);
+}
+
+@media (max-height: 520px) {
+  .lightbox__image {
+    height: 58dvh;
+  }
+
+  .lightbox__caption {
+    display: none;
+  }
+
+  .lightbox__top {
+    padding-block: 0;
+  }
+}

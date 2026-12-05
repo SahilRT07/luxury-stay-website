@@ -127,3 +127,10 @@
     grid-column: auto;
   }
 }
+
+/* Leaves room for the mobile "Book Your Stay" bar */
+@media (max-width: 639px) {
+  .footer {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

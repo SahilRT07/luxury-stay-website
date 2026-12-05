@@ -6,7 +6,34 @@
   background-color: var(--color-beige);
 }
 
+/* Soft shimmer while a photo loads (a functional loading indicator) */
+.smart-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: smart-image-shimmer 1.6s linear infinite;
+}
+
+.smart-image:has(.smart-image__img.is-loaded)::before,
+.smart-image:has(.smart-image__fallback)::before {
+  display: none;
+}
+
+@keyframes smart-image-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
 .smart-image__img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -21,6 +48,7 @@
 .smart-image__fallback {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: grid;
   place-items: center;
   background-color: var(--color-beige);

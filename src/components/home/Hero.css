@@ -1,0 +1,89 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(40rem, 100svh);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero__zoom {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  /* Darker at the top (navbar) and bottom (booking bar) for text legibility */
+  background: linear-gradient(
+    180deg,
+    rgba(31, 29, 26, 0.6) 0%,
+    rgba(31, 29, 26, 0.3) 40%,
+    rgba(31, 29, 26, 0.72) 100%
+  );
+}
+
+.hero__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: calc(var(--header-height) + var(--space-12));
+  padding-bottom: var(--space-8);
+}
+
+.hero__content {
+  max-width: 54rem;
+  margin-block: auto;
+  padding-block: var(--space-10);
+}
+
+.hero .eyebrow {
+  color: var(--color-gold-light);
+}
+
+.hero__title {
+  margin-top: var(--space-5);
+  font-size: var(--text-4xl);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold-light);
+}
+
+.hero__description {
+  max-width: 34rem;
+  margin-top: var(--space-6);
+  font-size: var(--text-md);
+  color: rgba(250, 246, 238, 0.88);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.hero__dock {
+  margin-top: var(--space-6);
+}
+
+/* Extends above the hero so the parallax drift never exposes a gap */
+.hero__parallax {
+  position: absolute;
+  inset: -20% 0 0 0;
+}

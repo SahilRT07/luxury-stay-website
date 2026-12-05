@@ -1,0 +1,11 @@
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: calc(var(--z-header) + 1);
+  height: 2px;
+  background-color: var(--color-gold);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}

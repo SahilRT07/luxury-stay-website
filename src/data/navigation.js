@@ -35,4 +35,7 @@ export const transparentNavRoutes = [
   ROUTES.booking,
   ROUTES.dining,
   ROUTES.amenities,
+  ROUTES.gallery,
+  ROUTES.about,
+  ROUTES.contact,
 ];

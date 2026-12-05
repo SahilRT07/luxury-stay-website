@@ -1,0 +1,47 @@
+.map-card {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 20rem;
+  padding: var(--space-6);
+  background-color: var(--color-ivory);
+  /* Faint map-style grid */
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.map-card__panel {
+  max-width: 18rem;
+  padding: var(--space-6);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.map-card__pin {
+  margin-inline: auto;
+  color: var(--accent-text);
+}
+
+.map-card__place {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.map-card__label {
+  margin-top: var(--space-1);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.map-card__note {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
